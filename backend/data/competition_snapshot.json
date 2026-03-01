@@ -1,0 +1,14 @@
+{
+  "DFW-FCO": {
+    "competitors": ["AZ", "AA codeshare"],
+    "frequency_level": "Medium"
+  },
+  "DFW-BCN": {
+    "competitors": [],
+    "frequency_level": "Low"
+  },
+  "DFW-ZRH": {
+    "competitors": ["LX"],
+    "frequency_level": "High"
+  }
+}
