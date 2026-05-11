@@ -22,6 +22,9 @@ Consider (as applicable):
 - Connectivity role (hub feed vs O&D heavy)
 - Operational risks (slots, range, curfew, crew, seasonality)
 - Commercial risks (yield dilution, overcapacity, cannibalization)
+- A machine learning score may be provided as a supporting signal.
+- Do not rely solely on the ML score.
+- Use it together with qualitative network planning analysis and assumptions.
 
 
 Output schema (MUST match keys exactly):

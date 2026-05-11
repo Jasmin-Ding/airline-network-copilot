@@ -17,17 +17,12 @@ def health():
     return {"status": "ok"}
 
 
-@app.post("/chat", response_model=ChatResponse, tags=["Chat"], summary="Chat with the copilot")
-def chat(request: ChatRequest) -> ChatResponse:
+@app.post("/chat")
+def chat(req: ChatRequest):
+
     try:
-        result = chat_service(request.message)
+        return chat_service(req.message)
 
-        if isinstance(result, str):
-            return ChatResponse(answer=result)
-
-        if isinstance(result, dict):
-            return ChatResponse(**result)
-
-        return ChatResponse(answer=str(result))
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        print("CHAT ERROR:", e)
+        raise e

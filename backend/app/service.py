@@ -8,6 +8,8 @@ from app.airport_codes import extract_iata_pair, iata_to_icao
 from app.llm_client import ask_llm
 from app.retrieval import retrieve_context
 from app.route_volume import get_route_volume_with_cache, summarize_route_volume
+from app.ml_model import predict_route_score
+from app.feature_builder import get_route_features
 
 DEBUG_TRACE = os.getenv("DEBUG_TRACE", "0") == "1"
 
@@ -146,6 +148,16 @@ Step2_fleet_ops_check:
 
 Step3_competition_risk_scan:
 {step3}
+
+ML Route Viability Score:
+{ml_score}
+
+Interpretation:
+- Closer to 1.0 = historically similar to viable routes
+- Closer to 0.0 = historically similar to weak routes
+- Use this as a supporting signal only, not the sole decision factor.
+
+Incorporate the ML result naturally into the final recommendation.
 """
 
 
@@ -339,15 +351,19 @@ def step4_synthesize_final_response(
     market_brief: Dict[str, Any],
     fleet_ops_check: Dict[str, Any],
     competition_risk_scan: Dict[str, Any],
+    ml_score: Optional[float] = None,
     max_candidates: int = 3,
 ) -> Dict[str, Any]:
+    
     prompt = STEP4_SYNTHESIS_PROMPT.format(
         context=retrieved_context,
         step1=json.dumps(market_brief, ensure_ascii=False),
         step2=json.dumps(fleet_ops_check, ensure_ascii=False),
         step3=json.dumps(competition_risk_scan, ensure_ascii=False),
+        ml_score=ml_score,
         max_candidates=max_candidates,
     )
+
     return run_step(
         prompt,
         user_message,
@@ -389,6 +405,24 @@ def chat_service(user_message: str, max_candidates: int = 3) -> Dict[str, Any]:
     fleet = step2_fleet_ops_check(user_message, full_context, market)
     comp = step3_competition_risk_scan(user_message, full_context, market, fleet)
 
+    ml_score = None
+    ml_score = None
+    route_features = {}
+
+    try:
+        origin_iata, dest_iata = pair
+        route_features = get_route_features(origin_iata, dest_iata)
+
+        print("ROUTE FEATURES:")
+        print(route_features)
+
+        ml_score = predict_route_score(route_features)
+        print("ML SCORE:", ml_score)
+
+    except Exception as e:
+        print("ML ERROR:", e)
+        ml_score = None
+
     if DEBUG_TRACE:
         print("[DEBUG] STEP1 market:", json.dumps(market, ensure_ascii=False))
         print("[DEBUG] STEP2 fleet:", json.dumps(fleet, ensure_ascii=False))
@@ -400,7 +434,12 @@ def chat_service(user_message: str, max_candidates: int = 3) -> Dict[str, Any]:
         market_brief=market,
         fleet_ops_check=fleet,
         competition_risk_scan=comp,
+        ml_score=ml_score,
         max_candidates=max_candidates,
     )
+    normalized = _normalize_response(final_obj, max_candidates=max_candidates)
 
-    return _normalize_response(final_obj, max_candidates=max_candidates)
+    normalized["ml_score"] = ml_score
+    normalized["ml_features"] = route_features
+
+    return normalized

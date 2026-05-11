@@ -108,3 +108,28 @@ def get_departures(airport_icao: str, begin_ts: int, end_ts: int) -> List[Dict[s
         raise OpenSkyError("Unexpected OpenSky response format (expected list).")
 
     return data
+
+def get_arrivals(airport_icao: str, begin_ts, end_ts) -> List[Dict[str, Any]]:
+    token = _get_access_token()
+
+    url = f"{OPENSKY_API_BASE}/flights/arrival"
+    params = {
+        "airport": airport_icao,
+        "begin": to_epoch_seconds(begin_ts),
+        "end": to_epoch_seconds(end_ts),
+    }
+    headers = {"Authorization": f"Bearer {token}"}
+
+    try:
+        resp = requests.get(url, params=params, headers=headers, timeout=30)
+    except requests.RequestException as e:
+        raise OpenSkyError(f"OpenSky request failed: {e}") from e
+
+    if resp.status_code != 200:
+        raise OpenSkyError(f"OpenSky API error {resp.status_code}: {resp.text[:300]}")
+
+    data = resp.json()
+    if not isinstance(data, list):
+        raise OpenSkyError("Unexpected OpenSky response format (expected list).")
+
+    return data

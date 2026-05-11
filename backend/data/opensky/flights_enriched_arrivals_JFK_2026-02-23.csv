@@ -1,0 +1,2 @@
+hub,flight_id,carrier,direction,airport,scheduled_time,time_bucket,bucket_start_time,hour,icao24,estDepartureAirport,estArrivalAirport,firstSeen,lastSeen
+JFK,DAL624,DAL,arrival,MMMX,2026-02-23 01:05:37+00:00,01:00-01:30,2026-02-23 01:00:00+00:00,1,a98539,MMMX,KJFK,1771794074,1771808737

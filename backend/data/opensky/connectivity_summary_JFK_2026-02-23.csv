@@ -1,0 +1,5 @@
+hub,time_bucket,arrivals,departures,feasible_connections,weighted_connectivity,avg_connection_time
+JFK,00:30-01:00,0.0,1,0.0,0.0,0.0
+JFK,01:00-01:30,1.0,1,1.0,0.4,174.0
+JFK,03:30-04:00,0.0,1,0.0,0.0,0.0
+JFK,05:00-05:30,0.0,1,0.0,0.0,0.0

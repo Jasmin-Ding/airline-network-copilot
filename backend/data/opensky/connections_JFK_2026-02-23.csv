@@ -1,0 +1,2 @@
+hub,arrival_flight_id,arrival_time,arrival_bucket,origin_airport,departure_flight_id,departure_time,departure_bucket,destination_airport,connection_time_min,feasible_flag,connection_bin,quality_weight
+JFK,DAL624,2026-02-23 01:05:37+00:00,01:00-01:30,MMMX,CMP4807,2026-02-23 03:59:37+00:00,03:30-04:00,,174,1,150-180,0.4
