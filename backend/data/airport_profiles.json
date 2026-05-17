@@ -1,0 +1,17 @@
+{
+  "FCO": {
+    "region": "Southern Europe",
+    "slot_constrained": false,
+    "primary_segment": "Leisure-heavy"
+  },
+  "ZRH": {
+    "region": "Central Europe",
+    "slot_constrained": true,
+    "primary_segment": "Premium business"
+  },
+  "BCN": {
+    "region": "Spain",
+    "slot_constrained": false,
+    "primary_segment": "Leisure"
+  }
+}
