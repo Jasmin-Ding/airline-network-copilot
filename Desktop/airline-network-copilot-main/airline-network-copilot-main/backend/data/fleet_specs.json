@@ -1,0 +1,12 @@
+{
+  "787-9": {
+    "range_nm": 7635,
+    "typical_seats": 290,
+    "role": "long-haul efficient"
+  },
+  "A321neo": {
+    "range_nm": 4000,
+    "typical_seats": 180,
+    "role": "medium-haul narrowbody"
+  }
+}
